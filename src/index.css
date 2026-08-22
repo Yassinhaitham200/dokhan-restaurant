@@ -1,0 +1,241 @@
+:root {
+  --ink: #241f1b;
+  --ink-2: #1a1611;
+  --cream: #f3e9d8;
+  --cream-2: #eae0cc;
+  --sumac: #a8332b;
+  --zaatar: #5c6b3e;
+  --brass: #c9a15a;
+  --smoke: #b8ada0;
+  --text-muted: #6b6155;
+  --border: #e2d6ba;
+  --max-width: 1080px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Tajawal", sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+.display {
+  font-family: "Rakkas", serif;
+}
+
+.section {
+  padding: 90px 20px;
+}
+
+.section-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.eyebrow {
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-size: clamp(30px, 4vw, 44px);
+  margin: 0 0 34px;
+}
+
+/* ---------- animations ---------- */
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  45% {
+    opacity: 0.85;
+    transform: scaleY(0.96);
+  }
+  60% {
+    opacity: 1;
+    transform: scaleY(1.03);
+  }
+}
+
+@keyframes rise {
+  0% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.5;
+  }
+  100% {
+    stroke-dashoffset: -600;
+    opacity: 0;
+  }
+}
+
+.smoke-wisp {
+  stroke-dasharray: 300 300;
+  animation: rise 7s ease-in infinite;
+}
+.s1 {
+  animation-delay: 0s;
+}
+.s2 {
+  animation-delay: 2.3s;
+}
+.s3 {
+  animation-delay: 4.1s;
+}
+
+@keyframes emberPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(168, 51, 43, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(168, 51, 43, 0);
+  }
+}
+.ember-btn {
+  animation: emberPulse 2.4s ease-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.underline-flame {
+  display: inline-block;
+  width: 120px;
+  height: 6px;
+  margin: 18px auto 26px;
+  background: linear-gradient(90deg, var(--sumac), var(--brass));
+  transform-origin: right center;
+  animation: flicker 3s ease-in-out infinite;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card-dish {
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.3, 1), box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+.card-dish:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 34px rgba(36, 31, 27, 0.18);
+  border-color: var(--brass);
+}
+
+.tab-btn {
+  transition: color 0.25s ease, background 0.25s ease, transform 0.2s ease;
+}
+.tab-btn:active {
+  transform: scale(0.96);
+}
+
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background: var(--brass);
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.wa-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+button {
+  font-family: "Tajawal", sans-serif;
+}
+
+input,
+textarea {
+  font-family: "Tajawal", sans-serif;
+}
+input:focus,
+textarea:focus,
+button:focus-visible {
+  outline: 3px solid var(--brass);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smoke-wisp,
+  .ember-btn,
+  .underline-flame,
+  .wa-float {
+    animation: none !important;
+  }
+  .reveal {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ---------- responsive layout hooks ---------- */
+@media (min-width: 860px) {
+  .desktop-nav {
+    display: flex !important;
+  }
+  .desktop-cta {
+    display: inline-block !important;
+  }
+  .mobile-toggle {
+    display: none !important;
+  }
+  .story-grid {
+    grid-template-columns: 1.1fr 0.9fr !important;
+    align-items: center;
+  }
+  .why-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  .footer-grid {
+    grid-template-columns: 1.4fr 1fr 1fr !important;
+  }
+}
+
+@media (max-width: 540px) {
+  .booking-form {
+    grid-template-columns: 1fr !important;
+  }
+}
